@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>حكايات الأرض</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+body{background:#fff;color:#222b25;font-family:"Noto Sans",system-ui,"Segoe UI",Tahoma,sans-serif}
+button,input{font:inherit;color:inherit;border:0;background:none}
+button{cursor:pointer}
+button:focus-visible{outline:3px solid #ff9f1c;outline-offset:2px}
+svg{display:block}
+#app{max-width:520px;margin:auto;min-height:100vh;padding-bottom:96px;position:relative;isolation:isolate}
+#app:before{content:"";position:absolute;inset:0 0 auto;height:420px;z-index:-1;background:repeating-radial-gradient(circle at -10% 25%,#eaf5e6 0 46px,#fff 46px 96px);-webkit-mask:linear-gradient(#000 55%,transparent);mask:linear-gradient(#000 55%,transparent)}
+header{display:flex;align-items:center;gap:14px;padding:18px 16px}
+.av{width:44px;height:44px;border-radius:50%;background:#14532d;color:#fff;display:grid;place-items:center}
+header b{flex:1;text-align:start;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+.ic{display:flex;align-items:center;gap:4px;font-weight:700;padding:4px}
+.ic svg{width:27px;height:27px;fill:none;stroke:currentColor;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+.pills{display:flex;gap:10px;overflow-x:auto;padding:0 16px 16px;scrollbar-width:none}
+.pill{white-space:nowrap;border:1.5px solid #999;color:#888;border-radius:99px;padding:10px 18px;background:#fff}
+.pill.on{border-color:#14532d;color:#14532d;font-weight:700}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;padding:0 16px}
+.cover{position:relative;aspect-ratio:2/3;width:100%;border-radius:6px;overflow:hidden;display:flex;flex-direction:column;justify-content:space-between;box-shadow:0 3px 10px #0003;text-align:center}
+.cover:after{content:"";position:absolute;top:0;bottom:0;inset-inline-start:4px;width:3px;background:#0001}
+.cover small{display:block;font-size:.72rem;padding:10px 6px 0;color:#1d2b22}
+.cover strong{display:block;font-size:1.3rem;line-height:1.3;padding:6px 10px;color:#14402a}
+.cover svg{width:100%;height:auto}
+.bar{position:absolute;bottom:0;inset-inline-start:0;height:5px;background:#ff7a1a}
+.hero,.row{display:flex;gap:16px;overflow-x:auto;padding:0 16px 20px;scroll-snap-type:x mandatory;scrollbar-width:none}
+.hero>*{flex:0 0 74%;scroll-snap-align:start}
+.hero strong{font-size:2rem}
+.latest{background:#f0f0f0;padding-top:24px}
+.latest h2,.h{color:#666;font-weight:400;font-size:1.05rem;padding:0 16px 14px}
+.row>*{flex:0 0 40%}
+.row strong{font-size:1rem}
+.coll{display:block;width:calc(100% - 32px);margin:0 16px 18px;position:relative;border-radius:8px;overflow:hidden;color:#fff;text-align:start}
+.coll svg{width:100%;height:200px}
+.coll span{position:absolute;inset:auto 0 0;display:flex;justify-content:space-between;gap:8px;padding:40px 16px 14px;font-size:1.35rem;background:linear-gradient(transparent,#000c)}
+.empty{text-align:center;padding:70px 30px;color:#999}
+.empty svg{width:220px;height:auto;margin:0 auto 14px;border-radius:50%}
+.empty h2{color:#222b25;margin-bottom:8px}
+.tabs{position:fixed;bottom:0;left:0;right:0;max-width:520px;margin:auto;background:#f0f0f0;display:flex;z-index:2}
+.tabs button{flex:1;min-width:0;padding:12px 1px 10px;color:#999;font-size:.72rem;border-top:4px solid transparent;display:flex;flex-direction:column;align-items:center;gap:4px}
+.tabs button.on{color:#14532d;border-color:#14532d;font-weight:700}
+.tabs svg{width:28px;height:28px;fill:currentColor}
+.over{position:fixed;inset:0;max-width:520px;margin:auto;background:#fff;z-index:3;overflow-y:auto}
+.top{display:flex;justify-content:space-between;align-items:center;gap:8px;padding:14px 16px}
+.search{display:block;width:calc(100% - 32px);margin:8px 16px 24px;background:#efefef;border-radius:18px;padding:22px}
+.page{margin:0 16px;border-radius:18px;overflow:hidden;box-shadow:0 4px 18px #0003}
+.page>svg{width:100%;height:auto}
+.page p{font-size:1.3rem;line-height:1.9;padding:18px 20px;min-height:7em}
+.btn{border-radius:99px;padding:10px 18px;background:#eef3ee}
+.btn.primary{background:#14532d;color:#fff}
+.btn:disabled{opacity:.35}
+.quiz{padding:20px}
+.quiz button{display:block;width:100%;text-align:start;margin-top:10px;padding:14px;border-radius:14px;background:#eef3ee}
+.quiz button.good{background:#1f7a45;color:#fff}
+.quiz button.bad{background:#b83a30;color:#fff}
+.note{padding:12px 16px;font-weight:700;min-height:3em;text-align:center}
+.sheet{top:60px;border-radius:28px 28px 0 0;text-align:center;background:linear-gradient(#17803f,#d8efd9 230px,#fff 330px);box-shadow:0 0 0 100vmax #0008}
+.x{width:42px;height:42px;border-radius:50%;background:#0005;color:#fff;font-size:1.4rem}
+.seg{display:flex;margin:10px 30px;border:1.5px solid #fff;border-radius:99px;padding:6px}
+.seg button{flex:1;padding:10px;border-radius:99px}
+.seg button.on{background:#fff}
+.nums{display:flex;justify-content:space-around;padding:12px}
+.nums b{display:block;font-size:3.6rem}
+.sheet h2{font-size:1.2rem;margin:26px 0 16px;border-top:1px solid #ccc;padding-top:24px}
+.medals{display:flex;justify-content:space-around;gap:8px;padding:0 12px 20px}
+.medals div{flex:1;font-size:.85rem;color:#777}
+.medals i{display:grid;place-items:center;width:86px;height:86px;margin:0 auto 8px;border-radius:50%;background:#aaa;border:7px solid #ddd;color:#fff;font:700 1.8rem system-ui}
+.medals .got{color:#222b25;font-weight:700}
+.medals .got i{background:#1f7a45;border-color:#ffc43d}
+.sheet input{background:#fff;border:1.5px solid #bbb;border-radius:12px;padding:10px;text-align:center;margin-bottom:30px}
+</style>
+</head>
+<body>
+<div id="app"></div>
+<script>
+/* scene pieces, drawn in a 400x260 box */
+const g=(x,y,s,c)=>`<g transform="translate(${x} ${y}) scale(${s})">${c}</g>`;
+const eye=(x,y)=>`<circle cx="${x}" cy="${y}" r="4" fill="#1b2620"/>`;
+const A={
+turtle:`<ellipse cx="0" cy="0" rx="45" ry="30" fill="#3f8f5f"/><path d="M-25-12L0-22 25-12 20 12 0 20-20 12Z" fill="#2c6b47"/><circle cx="55" cy="-6" r="17" fill="#8ccf7e"/>${eye(61,-10)}<ellipse cx="25" cy="28" rx="20" ry="8" fill="#8ccf7e"/><ellipse cx="-30" cy="25" rx="16" ry="7" fill="#8ccf7e"/>`,
+bag:`<path d="M-22-18Q-30 30-18 34H20Q30 25 22-18L12-14Q10-34 0-34T-12-14Z" fill="#fff" opacity=".8" stroke="#9ab" stroke-width="2"/>`,
+jelly:`<path d="M-25 0Q-25-35 0-35T25 0Z" fill="#f4a6d0"/><path d="M-15 0q-8 15 0 30M0 0q8 18 0 34M15 0q-8 15 0 30" stroke="#f4a6d0" stroke-width="4" fill="none"/>`,
+fish:`<ellipse rx="22" ry="13" fill="#ff9f43"/><path d="M-18 0L-36-13V13Z" fill="#ff9f43"/>${eye(10,-3)}`,
+child:`<circle cy="-40" r="18" fill="#c98d63"/><path d="M-19-44Q0-72 19-44Q0-54-19-44" fill="#3a261b"/><path d="M-20 25Q-20-22 0-22T20 25Z" fill="#e8604c"/><path d="M-9 25v22M9 25v22" stroke="#345" stroke-width="7"/>${eye(-6,-40)}${eye(6,-40)}<path d="M-6-31q6 5 12 0" stroke="#5a2b1b" stroke-width="2" fill="none"/>`,
+bee:`<ellipse cx="-4" cy="-15" rx="11" ry="15" fill="#dff4ff"/><ellipse cx="12" cy="-14" rx="9" ry="12" fill="#dff4ff"/><ellipse rx="24" ry="16" fill="#ffc43d"/><path d="M-6-15V15M7-15V15" stroke="#2b2b2b" stroke-width="6"/>${eye(17,-3)}`,
+flower:`<path d="M0 0V50" stroke="#2e8b57" stroke-width="6"/><g fill="#ff6f91"><circle cy="-15" r="13"/><circle cx="15" cy="-3" r="13"/><circle cx="9" cy="14" r="13"/><circle cx="-9" cy="14" r="13"/><circle cx="-15" cy="-3" r="13"/></g><circle r="10" fill="#ffd93d"/>`,
+apple:`<circle r="16" fill="#e8453c"/><path d="M0-14q2-10 10-12" stroke="#5b3a22" stroke-width="3" fill="none"/>`,
+drop:`<path d="M0-40Q30 0 30 14A30 30 0 1 1-30 14Q-30 0 0-40Z" fill="#43b0f1"/>${eye(-9,10)}${eye(9,10)}<path d="M-9 23q9 8 18 0" stroke="#14415c" stroke-width="3" fill="none"/>`,
+tap:`<path d="M-40-20H10Q28-20 28 0V8H10V0H-40Z" fill="#8b98a5"/><path d="M-18-20v-14M-30-34h24" stroke="#8b98a5" stroke-width="7"/><path d="M19 16q8 12 0 16t0-16" fill="#43b0f1"/>`,
+tree:`<path d="M-8 60Q0 20-14 0L0 8 16-8 8 20 10 60Z" fill="#7a5230"/><g fill="#4f9d4a"><circle cx="-28" cy="-12" r="28"/><circle cx="12" cy="-30" r="34"/><circle cx="36" cy="-4" r="25"/></g><g fill="#e3c04a"><circle cx="-24" cy="-10" r="5"/><circle cx="14" cy="-32" r="5"/><circle cx="34" cy="0" r="5"/></g>`,
+goat:`<ellipse rx="32" ry="20" fill="#e9ddc8"/><circle cx="34" cy="-18" r="14" fill="#e9ddc8"/><path d="M28-30q-6-16-16-14M38-31q2-16 14-16" stroke="#7a6248" stroke-width="4" fill="none"/><path d="M-20 14v26M-6 18v24M14 18v24M24 12v28" stroke="#a9977b" stroke-width="6"/>${eye(39,-20)}`,
+ibis:`<ellipse rx="34" ry="21" fill="#26323a"/><path d="M-28-4L-60 6-28 12Z" fill="#26323a"/><path d="M20-8L34-34" stroke="#26323a" stroke-width="12"/><circle cx="37" cy="-38" r="12" fill="#e06a5a"/><path d="M47-38Q70-34 72-12" stroke="#d4483b" stroke-width="5" fill="none"/><path d="M-6 18v28M10 18v28" stroke="#d4483b" stroke-width="4"/>${eye(40,-41)}`,
+bin:`<path d="M-24-25H24L18 35H-18Z" fill="#2e8b57"/><rect x="-28" y="-35" width="56" height="10" rx="4" fill="#236b43"/><text y="14" font-size="28" text-anchor="middle" fill="#fff">♻</text>`,
+bottle:`<path d="M-10-18Q-10-26-5-28V-38H5V-28Q10-26 10-18V26H-10Z" fill="#9adcf0" stroke="#4a9bb5" stroke-width="2"/>`,
+pot:`<path d="M-18 0H18L12 28H-12Z" fill="#c96f45"/><path d="M0 0V-22" stroke="#2e8b57" stroke-width="5"/><ellipse cx="-10" cy="-20" rx="11" ry="6" fill="#5cb85c"/><ellipse cx="10" cy="-27" rx="11" ry="6" fill="#5cb85c"/>`,
+heart:`<path d="M0 18C-40-10-18-36 0-16C18-36 40-10 0 18Z" fill="#e8453c"/>`};
+
+function scene(bg,items){
+ const B={sea:`<rect width="400" height="260" fill="#8fd6f0"/><path d="M0 60Q50 42 100 60T200 60T300 60T400 60V260H0Z" fill="#2c94c4"/><path d="M0 235Q100 215 200 235T400 230V260H0Z" fill="#eecf8c"/>`,
+ land:`<rect width="400" height="260" fill="#bfe8fb"/><circle cx="340" cy="50" r="28" fill="#ffd93d"/><path d="M0 180Q100 130 210 180T400 165V260H0Z" fill="#8fcb6b"/><path d="M0 220Q150 185 400 220V260H0Z" fill="#6fb552"/>`,
+ dry:`<rect width="400" height="260" fill="#ffe3b0"/><circle cx="330" cy="55" r="34" fill="#ff9f43"/><path d="M0 195Q120 150 240 195T400 185V260H0Z" fill="#dba866"/>`,
+ home:`<rect width="400" height="260" fill="#fde9d0"/><rect x="250" y="35" width="105" height="85" rx="8" fill="#bfe8fb" stroke="#a9774c" stroke-width="7"/><rect y="205" width="400" height="55" fill="#c99a6b"/>`};
+ return `<svg viewBox="0 0 400 260" aria-hidden="true">${B[bg]}${items.map(([n,x,y,s=1])=>g(x,y,s,A[n])).join("")}</svg>`;
+}
+
+const S=[
+{id:"turtle",cat:"sea",title:["سلمى والسلحفاة","Salma et la tortue","Salma and the Turtle"],pages:[
+ [["sea",[["turtle",170,140,1.2],["fish",310,190]]],"في بحر أزرق واسع، كانت تعيش سلحفاة اسمها نونة.","Dans la grande mer bleue vivait une tortue nommée Nouna.","In the wide blue sea lived a turtle named Nouna."],
+ [["sea",[["turtle",100,150],["bag",250,120],["jelly",340,170,.8]]],"رأت نونة شيئاً يسبح. قالت: «إنه قنديل بحر، طعامي المفضل!»","Nouna vit quelque chose flotter. « Une méduse, mon plat préféré ! »","Nouna saw something floating. “A jellyfish, my favourite food!”"],
+ [["sea",[["turtle",170,150],["bag",235,130,1.3],["fish",70,100]]],"لكنه كان كيساً بلاستيكياً، وعلقت نونة فيه!","Mais c'était un sac en plastique, et Nouna s'est coincée dedans !","But it was a plastic bag, and Nouna got stuck in it!"],
+ [["sea",[["child",290,150,1.2],["turtle",140,160],["bag",340,90]]],"رأتها سلمى، فنادت أباها. حرّرا السلحفاة برفق.","Salma la vit et appela son père. Ensemble, ils la libérèrent doucement.","Salma saw her and called her dad. Together they gently set her free."],
+ [["sea",[["turtle",120,160],["heart",210,100],["child",320,130],["fish",80,90]]],"ومنذ ذلك اليوم، تحمل سلمى قفة من القماش ولا ترمي شيئاً على الشاطئ.","Depuis, Salma utilise un sac en tissu et ne jette rien sur la plage.","Since then, Salma carries a cloth bag and leaves nothing on the beach."]],
+ q:[["لماذا حاولت نونة أكل الكيس؟","Pourquoi Nouna a-t-elle voulu manger le sac ?","Why did Nouna try to eat the bag?"],[["ظنّته قنديل بحر","Elle l'a pris pour une méduse","She thought it was a jellyfish"],["كان لونه جميلاً","Il avait une jolie couleur","It had a pretty colour"],["أعطته لها سمكة","Un poisson le lui a donné","A fish gave it to her"]]]},
+{id:"bee",cat:"bio",title:["النحلة زينة","Zina l'abeille","Zina the Bee"],pages:[
+ [["land",[["bee",160,100,1.4],["flower",80,190],["flower",300,190]]],"زينة نحلة صغيرة تحب الأزهار.","Zina est une petite abeille qui adore les fleurs.","Zina is a little bee who loves flowers."],
+ [["land",[["bee",220,120],["flower",250,175,1.3],["flower",90,200]]],"تنتقل من زهرة إلى زهرة، وتحمل معها حبوب اللقاح.","Elle vole de fleur en fleur en transportant du pollen.","She flies from flower to flower, carrying pollen."],
+ [["land",[["tree",130,170,1.4],["apple",100,140],["apple",160,125],["bee",300,100]]],"وبفضلها تعطي أشجار كثيرة ثمارها.","Grâce à elle, beaucoup d'arbres donnent des fruits.","Thanks to her, many trees grow fruit."],
+ [["dry",[["bee",200,110],["child",90,190]]],"ذات يوم اختفت الأزهار بسبب المبيدات. حزنت زينة وحزنت ليلى.","Un jour, les pesticides firent disparaître les fleurs. Zina et Lila étaient tristes.","One day, pesticides made the flowers disappear. Zina and Lila were sad."],
+ [["land",[["child",80,190],["flower",180,190],["flower",250,200],["flower",330,185],["bee",230,100]]],"زرعت ليلى أزهاراً دون مبيدات، فعادت زينة مع صديقاتها.","Lila planta des fleurs sans pesticides, et Zina revint avec ses amies.","Lila planted flowers without pesticides, and Zina came back with her friends."]],
+ q:[["ماذا تنقل النحلة بين الأزهار؟","Que transporte l'abeille entre les fleurs ?","What does the bee carry between flowers?"],[["حبوب اللقاح","Du pollen","Pollen"],["أوراق الشجر","Des feuilles","Leaves"],["الحجارة","Des cailloux","Pebbles"]]]},
+{id:"drop",cat:"water",title:["رحلة قطرة","Le voyage d'une goutte","A Drop's Journey"],pages:[
+ [["land",[["drop",200,110,1.3]]],"أنا قطرة ماء. اسمي قطّورة.","Je suis une goutte d'eau. Je m'appelle Plic.","I am a drop of water. My name is Plip."],
+ [["sea",[["drop",200,45,.8],["fish",130,160],["fish",280,120,.8]]],"تسخّنني الشمس، فأصعد إلى السماء وأصير جزءاً من غيمة.","Le soleil me chauffe, je monte au ciel et je rejoins un nuage.","The sun warms me, I rise into the sky and join a cloud."],
+ [["land",[["drop",90,70,.6],["drop",180,110,.6],["drop",270,60,.6],["tree",330,180]]],"ثم أنزل مطراً يسقي الأرض والأشجار.","Puis je retombe en pluie pour arroser la terre et les arbres.","Then I fall as rain to water the land and the trees."],
+ [["home",[["tap",150,110,1.6],["child",300,160,1.3]]],"وأصل إلى الصنبور. يوسف ينظف أسنانه والماء يجري!","J'arrive au robinet. Youssef se brosse les dents et l'eau coule !","I reach the tap. Youssef is brushing his teeth and the water is running!"],
+ [["home",[["child",130,160,1.3],["drop",240,120],["heart",300,80]]],"أغلق يوسف الصنبور وقال: «كل قطرة مهمة».","Youssef ferma le robinet : « Chaque goutte compte. »","Youssef turned off the tap: “Every drop counts.”"]],
+ q:[["ماذا تفعل وأنت تنظف أسنانك؟","Que fais-tu quand tu te brosses les dents ?","What do you do while brushing your teeth?"],[["أغلق الصنبور","Je ferme le robinet","I turn off the tap"],["أترك الماء يجري","Je laisse couler l'eau","I leave the water running"],["أفتح صنبوراً آخر","J'ouvre un autre robinet","I open another tap"]]]},
+{id:"argan",cat:"forest",title:["شجرة الأركان","L'arganier de grand-mère","Grandma's Argan Tree"],pages:[
+ [["dry",[["tree",210,150,1.5]]],"في جنوب المغرب تقف شجرة أركان عجوز.","Dans le sud du Maroc se dresse un vieil arganier.","In southern Morocco stands an old argan tree."],
+ [["dry",[["tree",150,150,1.3],["goat",300,200],["child",60,195]]],"تعطي الظل لآدم، والغذاء للماعز.","Il donne de l'ombre à Adam et de la nourriture aux chèvres.","It gives shade to Adam and food to the goats."],
+ [["dry",[["child",280,190,1.2],["pot",180,215]]],"قالت الجدة: «جذورها العميقة تمسك التربة وتقاوم الصحراء».","Grand-mère dit : « Ses racines profondes retiennent le sol face au désert. »","Grandma said, “Its deep roots hold the soil against the desert.”"],
+ [["land",[["child",110,190],["pot",200,215,1.3],["drop",260,150,.5]]],"زرع آدم شتلة صغيرة وسقاها بعناية.","Adam planta un jeune arbre et l'arrosa avec soin.","Adam planted a young tree and watered it with care."],
+ [["land",[["tree",250,170,1.3],["tree",120,195,.7],["child",345,190],["heart",60,70]]],"وقال: «حين أكبر، ستكبر غابتي معي».","Il dit : « Quand je grandirai, ma forêt grandira avec moi. »","He said, “As I grow up, my forest will grow with me.”"]],
+ q:[["ما فائدة جذور شجرة الأركان؟","À quoi servent les racines de l'arganier ?","What do the argan roots do?"],[["تمسك التربة","Elles retiennent le sol","They hold the soil"],["تصنع المطر","Elles fabriquent la pluie","They make rain"],["تضيء الليل","Elles éclairent la nuit","They light up the night"]]]},
+{id:"ibis",cat:"bio",title:["أبو منجل الأصلع","L'ibis chauve","The Bald Ibis"],pages:[
+ [["sea",[["ibis",200,50,1],["fish",260,170]]],"على ساحل سوس ماسة يعيش طائر نادر: أبو منجل الأصلع.","Sur la côte de Souss-Massa vit un oiseau rare : l'ibis chauve.","On the Souss-Massa coast lives a rare bird: the bald ibis."],
+ [["dry",[["ibis",180,190,1.4]]],"رأسه بلا ريش، ومنقاره طويل ومعقوف.","Sa tête est sans plumes et son long bec est courbé.","His head has no feathers and his long beak is curved."],
+ [["dry",[["ibis",120,200],["bottle",260,215],["bag",330,215]]],"قلّ عدده كثيراً بسبب ضياع أماكن عيشه وإزعاج الإنسان.","Il est devenu très rare à cause de la perte de son habitat et des dérangements.","He became very rare because of lost habitat and disturbance by people."],
+ [["land",[["child",90,185],["ibis",280,160]]],"تعلمت مريم أن تراقبه من بعيد، دون أن تزعج عشه.","Meryem apprit à l'observer de loin, sans déranger son nid.","Meryem learned to watch him from far away, without disturbing his nest."],
+ [["land",[["ibis",110,110,.8],["ibis",250,75,.8],["ibis",300,165,.8],["child",70,190]]],"بالحماية والصبر، بدأ عدد الطيور يرتفع من جديد.","Grâce à la protection, les oiseaux sont peu à peu plus nombreux.","With protection, the birds are slowly growing in number again."]],
+ q:[["كيف نراقب الطيور البرية؟","Comment observer les oiseaux sauvages ?","How should we watch wild birds?"],[["من بعيد وبهدوء","De loin et sans bruit","From far away and quietly"],["بلمس العش","En touchant le nid","By touching the nest"],["بالصراخ","En criant","By shouting"]]]},
+{id:"bin",cat:"waste",title:["القنينة التي عادت","La bouteille qui revient","The Bottle that Came Back"],pages:[
+ [["land",[["bottle",200,200,1.6]]],"قنينة فارغة مرمية في الحديقة تشعر بالوحدة.","Une bouteille vide, jetée dans le jardin, se sent seule.","An empty bottle, thrown in the garden, feels lonely."],
+ [["land",[["child",130,185,1.2],["bottle",250,210]]],"وجدها أمين وقال: «مكانك ليس هنا».","Amine la trouva : « Ta place n'est pas ici. »","Amine found her: “You don't belong here.”"],
+ [["home",[["child",110,160,1.3],["bin",270,180,1.4],["bottle",270,90]]],"وضعها في حاوية إعادة التدوير.","Il la mit dans le bac de recyclage.","He put her in the recycling bin."],
+ [["home",[["pot",200,180,2],["child",70,160]]],"في القسم، صنع أصدقاؤه من قنينة أخرى أصيصاً للنباتات.","En classe, ses amis transformèrent une autre bouteille en pot de fleurs.","In class, his friends turned another bottle into a plant pot."],
+ [["land",[["bin",90,200],["child",200,190],["flower",300,190],["flower",355,200],["heart",200,70]]],"صارت الحديقة نظيفة، وضحكت الأزهار.","Le jardin devint propre et les fleurs sourirent.","The garden became clean, and the flowers smiled."]],
+ q:[["أين نضع القنينة الفارغة؟","Où mettre la bouteille vide ?","Where does the empty bottle go?"],[["في حاوية التدوير","Dans le bac de recyclage","In the recycling bin"],["في الحديقة","Dans le jardin","In the garden"],["في البحر","Dans la mer","In the sea"]]]}];
+
+
+const T={
+ar:"حكايات الأرض|الرئيسية|القصص|التنزيلات|المفضلة|المجموعات|الكل|آخر القصص المضافة|فارغ|ما زال ما عندك قصص هنا.|إلغاء|ابحث...|السابق|التالي|استمع|السؤال|برافو! ربحتي نجمة ⭐|حاول مرة أخرى|الصوت بهذه اللغة غير متوفر في هذا الجهاز|الإنجازات|السلسلة|السلسلة الحالية|أطول سلسلة|شارات المواظبة|مستويات القراءة|يوم|قصة|اكتب اسمك|تلميذ|رجوع|مفضلة|تنزيل|بذرة|شتلة|شجرة",
+fr:"Contes de la Terre|Accueil|Livres|Téléchargements|Favoris|Collections|Tout|Derniers titres disponibles|Vide|Aucun livre ici pour le moment.|Annuler|Rechercher...|Précédent|Suivant|Écouter|La question|Bravo ! Tu gagnes une étoile ⭐|Essaie encore|Aucune voix dans cette langue sur cet appareil|Réussites|Séries|Série en cours|Série la plus longue|Badges de série|Niveaux de lecture|jours|livres|Écris ton prénom|Élève|Retour|Favori|Télécharger|Graine|Pousse|Arbre",
+en:"Earth Tales|Home|Books|Downloads|Favorites|Collections|All|Latest titles|Empty|No books here yet.|Cancel|Search...|Back|Next|Listen|Question|Well done! You earned a star ⭐|Try again|No voice for this language on this device|Achievements|Streaks|Current streak|Longest streak|Streak badges|Reading levels|days|books|Write your name|Student|Back|Favorite|Download|Seed|Sprout|Tree"};
+const K="name home books down fav coll all latest empty none cancel search prev next listen quiz win retry novoice ach series cur long badges levels days nbooks yourname student back favbtn dlbtn seed sprout tree".split(" ");
+const CATS={sea:["البحر","La mer","The sea"],bio:["التنوع البيولوجي","Biodiversité","Biodiversity"],water:["الماء","L'eau","Water"],forest:["الغابة","La forêt","Forests"],waste:["التدوير","Recyclage","Recycling"]};
+const SKY={sea:"#8fd6f0",land:"#bfe8fb",dry:"#ffe3b0",home:"#fde9d0"};
+
+const $=document.getElementById("app");
+let st={lang:"ar",done:[],fav:[],dl:[],prog:{},days:[],who:""};
+try{Object.assign(st,JSON.parse(localStorage.getItem("gt2")||"{}"))}catch(e){}
+const save=()=>{try{localStorage.setItem("gt2",JSON.stringify(st))}catch(e){}};
+let tab="home",cat="all",cur=null,page=0,order=[],searching=false,query="",sheet=null,solved=false;
+const L=()=>({ar:0,fr:1,en:2})[st.lang]||0;
+const t=k=>T[st.lang].split("|")[K.indexOf(k)];
+const esc=s=>s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"})[c]);
+
+function streak(){
+ const n=[...new Set(st.days)].sort((a,b)=>a-b);let best=0,run=0,prev;
+ n.forEach(d=>{run=d===prev+1?run+1:1;prev=d;best=Math.max(best,run)});
+ const today=Math.floor(Date.now()/864e5);
+ return [prev>=today-1?run:0,best];
+}
+const I={
+fire:'<path d="M12 22c-4.5 0-7-3-7-7 0-5 5-7 6-13 3 3 3 5 3 7 1 0 2-1 2-2 2 2 3 5 3 8 0 4-2.500 7-7 7z"/>',
+globe:'<circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2c6 6 6 14 0 20-6-6-6-14 0-20"/>',
+find:'<circle cx="10" cy="10" r="7"/><path d="M15 15l6 6"/>',
+home:'<path d="M2 11L12 3l10 8v10h-7v-6H9v6H2z"/>',
+books:'<path d="M3 3h8v8H3zM13 3h8v8h-8zM3 13h8v8H3zM13 13h8v8h-8z"/>',
+down:'<path d="M10 3h4v8h4l-6 6-6-6h4zM3 16h3v3h12v-3h3v6H3z"/>',
+fav:'<path d="M12 21C-5 10 5-2 12 6c7-8 17 4 0 15z"/>',
+coll:'<path d="M6 3h12v2H6zM4 6h16v2H4zM3 9h18v12H3z"/>'};
+const ic=k=>`<svg viewBox="0 0 24 24" aria-hidden="true">${I[k]}</svg>`;
+
+const cover=s=>`<button class="cover" data-open="${s.id}" style="background:${SKY[s.pages[0][0][0]]}"><span><small>${CATS[s.cat][L()]}</small><strong>${s.title[L()]}</strong></span>${scene(...s.pages[0][0]).replace("0 0 400 260","40 0 320 260")}${st.prog[s.id]?`<span class="bar" style="width:${st.prog[s.id]}%"></span>`:""}</button>`;
+const empty=()=>`<div class="empty">${scene("land",[["turtle",140,180,1.3],["pot",270,190,1.6],["heart",215,95]])}<h2>${t("empty")}</h2><p>${t("none")}</p></div>`;
+const grid=list=>list.length?`<div class="grid">${list.map(cover).join("")}</div>`:empty();
+const pills=()=>`<div class="pills">${["all",...Object.keys(CATS)].map(c=>`<button class="pill ${c===cat?"on":""}" data-cat="${c}">${c==="all"?t("all"):CATS[c][L()]} ${S.filter(s=>c==="all"||s.cat===c).length}</button>`).join("")}</div>`;
+const inCat=()=>S.filter(s=>cat==="all"||s.cat===cat);
+const results=()=>grid(inCat().filter(s=>s.title.concat(CATS[s.cat]).join(" ").toLowerCase().includes(query.trim().toLowerCase())));
+
+function main(){
+ if(tab==="home")return `<div class="hero">${S.slice(0,3).map(cover).join("")}</div><div class="latest"><h2>${t("latest")}</h2><div class="row">${S.slice().reverse().map(cover).join("")}</div></div>`;
+ if(tab==="books")return pills()+grid(inCat());
+ if(tab==="down")return grid(S.filter(s=>st.dl.includes(s.id)));
+ if(tab==="fav")return grid(S.filter(s=>st.fav.includes(s.id)));
+ return Object.keys(CATS).map(c=>{const l=S.filter(s=>s.cat===c);return `<button class="coll" data-coll="${c}">${scene(...l[0].pages[1][0]).replace("<svg ",'<svg preserveAspectRatio="xMidYMid slice" ')}<span>${CATS[c][L()]}<b>📚 ${l.length}</b></span></button>`}).join("");
+}
+function reader(){
+ const n=cur.pages.length,id=cur.id;
+ const top=`<div class="top"><button class="btn" data-close>${t("back")}</button><b>${Math.min(page+1,n)}/${n}</b><span><button class="btn ${st.fav.includes(id)?"primary":""}" data-fav aria-pressed="${st.fav.includes(id)}" aria-label="${t("favbtn")}">♥</button> <button class="btn ${st.dl.includes(id)?"primary":""}" data-dl aria-pressed="${st.dl.includes(id)}" aria-label="${t("dlbtn")}">⤓</button></span></div>`;
+ if(page<n){const p=cur.pages[page];return top+`<div class="page">${scene(...p[0])}<p>${p[1+L()]}</p></div><div class="top"><button class="btn" data-step="-1" ${page?"":"disabled"}>${t("prev")}</button><button class="btn" data-say>🔊 ${t("listen")}</button><button class="btn primary" data-step="1">${page===n-1?t("quiz"):t("next")}</button></div><div class="note" role="status"></div>`}
+ return top+`<div class="page quiz"><h2>${cur.q[0][L()]}</h2>${order.map(i=>`<button data-ans="${i}">${cur.q[1][i][L()]}</button>`).join("")}</div><div class="note" role="status">${solved?t("win"):""}</div><div class="top"><button class="btn" data-step="-1">${t("prev")}</button></div>`;
+}
+function achievements(){
+ const [now,best]=streak(),medal=(got,ico,name,sub)=>`<div class="${got?"got":""}"><i>${got?ico:"🔒"}</i>${name}<br>${sub}</div>`;
+ const nums=`<div class="nums"><p><b>${now}</b>${t("cur")}</p><p><b>${best}</b>${t("long")}</p></div>`;
+ const body=sheet==="series"?nums+`<h2>${t("badges")}</h2><div class="medals">${[2,5,10].map(d=>medal(best>=d,d,"🔥",`${d} ${t("days")}`)).join("")}</div>`
+ :`<h2>${t("levels")}</h2><div class="medals">${[[1,"🌰","seed"],[3,"🌱","sprout"],[6,"🌳","tree"]].map(([k,i,name])=>medal(st.done.length>=k,i,t(name),`<bdi dir="ltr">${Math.min(st.done.length,k)}/${k}</bdi> ${t("nbooks")}`)).join("")}</div><h2>${t("yourname")}</h2><input id="who" maxlength="24" value="${esc(st.who)}" aria-label="${t("yourname")}">`;
+ return `<div class="over sheet" role="dialog"><div class="top"><button class="x" data-shut aria-label="${t("cancel")}">×</button></div><div class="seg">${["ach","series"].map(k=>`<button class="${sheet===k?"on":""}" data-sheet="${k}">${t(k)}</button>`).join("")}</div>${body}</div>`;
+}
+function render(){
+ document.documentElement.lang=st.lang;document.documentElement.dir=st.lang==="ar"?"rtl":"ltr";document.title=t("name");
+ window.Android?Android.stop():window.speechSynthesis&&speechSynthesis.cancel();
+ if(cur){$.innerHTML=reader();return}
+ $.innerHTML=`<header><button class="av" data-sheet="ach" aria-label="${t("ach")}">👤</button><b>${esc(st.who)||t("student")}</b><button class="ic" data-sheet="series" aria-label="${t("series")}">${streak()[0]}${ic("fire")}</button><button class="ic" data-lang aria-label="Language">${ic("globe")}<small>${{ar:"ع",fr:"FR",en:"EN"}[st.lang]}</small></button><button class="ic" data-find aria-label="${t("search")}">${ic("find")}</button></header>${main()}<nav class="tabs">${["home","books","down","fav","coll"].map(k=>`<button class="${tab===k?"on":""}" data-tab="${k}">${ic(k)}${t(k)}</button>`).join("")}</nav>${searching?`<div class="over" role="dialog"><div class="top"><span></span><button data-shut><b>${t("cancel")}</b></button></div><input class="search" id="q" placeholder="${t("search")}" aria-label="${t("search")}" value="${esc(query)}">${pills()}<div id="res" style="padding-bottom:30px">${results()}</div></div>`:""}${sheet?achievements():""}`;
+}
+$.addEventListener("input",e=>{
+ if(e.target.id==="q"){query=e.target.value;document.getElementById("res").innerHTML=results()}
+ if(e.target.id==="who"){st.who=e.target.value;save();$.querySelector("header b").textContent=st.who||t("student")}
+});
+$.addEventListener("click",e=>{
+ const b=e.target.closest("button");if(!b)return;const d=b.dataset,note=()=>$.querySelector(".note");
+ const flip=a=>{a.includes(cur.id)?a.splice(a.indexOf(cur.id),1):a.push(cur.id);save()};
+ if("lang" in d){st.lang={ar:"fr",fr:"en",en:"ar"}[st.lang];save()}
+ else if(d.tab){tab=d.tab;cat="all";scrollTo(0,0)}
+ else if(d.cat)cat=d.cat;
+ else if(d.coll){cat=d.coll;tab="books";scrollTo(0,0)}
+ else if("find" in d){searching=true;query="";cat="all"}
+ else if(d.sheet)sheet=d.sheet;
+ else if("shut" in d){searching=false;sheet=null;cat="all"}
+ else if(d.open){cur=S.find(s=>s.id===d.open);page=0;solved=false;order=[0,1,2].sort(()=>Math.random()-.5);st.prog[cur.id]=Math.max(st.prog[cur.id]||0,20);save();scrollTo(0,0)}
+ else if("close" in d)cur=null;
+ else if("fav" in d)flip(st.fav);
+ else if("dl" in d)flip(st.dl);
+ else if(d.step){page+=+d.step;st.prog[cur.id]=Math.max(st.prog[cur.id]||0,Math.min(100,(page+1)*20));save()}
+ else if("say" in d){
+  if(window.Android){if(!Android.speak(cur.pages[page][1+L()],st.lang))note().textContent=t("novoice");return}
+  if(!window.speechSynthesis){note().textContent=t("novoice");return}
+  const u=new SpeechSynthesisUtterance(cur.pages[page][1+L()]),vs=speechSynthesis.getVoices(),v=vs.find(v=>v.lang.toLowerCase().startsWith(st.lang));
+  if(vs.length&&!v){note().textContent=t("novoice");return}
+  u.lang={ar:"ar-SA",fr:"fr-FR",en:"en-US"}[st.lang];if(v)u.voice=v;u.rate=.85;speechSynthesis.cancel();speechSynthesis.speak(u);return;
+ }
+ else if(d.ans!==undefined){
+  const ok=d.ans==="0";b.className=ok?"good":"bad";note().textContent=ok?t("win"):t("retry");
+  if(ok){solved=true;if(!st.done.includes(cur.id))st.done.push(cur.id);st.days.push(Math.floor(Date.now()/864e5));st.days=[...new Set(st.days)];save()}
+  return;
+ }
+ render();
+});
+window.goBack=()=>{if(sheet||searching){sheet=null;searching=false;cat="all"}else if(cur)cur=null;else if(tab!=="home")tab="home";else return false;render();return true};
+render();
+</script>
+</body>
+</html>
